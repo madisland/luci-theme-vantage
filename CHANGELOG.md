@@ -7,6 +7,31 @@ packages are listed at
 <https://github.com/anothaDev/luci-theme-vantage/releases> and in the
 [signed repositories](https://anothadev.github.io/luci-theme-vantage/).
 
+## 1.4.0 - 2026-12-03
+
+Upstream 1.3.0 (the Tailscale and UPnP add-ons, clients grouped by their
+network, client rates every 2 s, Qualcomm station counters) carried over,
+with the Safari support this fork adds kept in place. The four engine
+features the rendered page is built on, and the way each is asked for so
+that an engine before 16.2 answers too:
+
+- `menu-vantage.js`: the unit separator is captured and put back rather
+  than looked behind. A look-behind keeps Safari before 16.4 from
+  compiling the file at all, and with it the rail's list, the search and
+  the appearance dialog.
+- The dashboard's css reaches the page as a plain sheet: the theme prints
+  two empty `<style>` elements in its header and the views write their
+  text in, as an engine without constructable stylesheets cannot take the
+  sheet any other way. Without it the view has none: empty tokens, icons
+  black and unsized.
+- `vantage.css` and `app.css` keep their `color-mix()`, ranges in media
+  queries, subgrid and `dvh`, each with a declaration an older engine
+  understands written before it; where a fallback cannot work (inside
+  custom properties) the colour is replaced outright.
+- Tile arrangements are asked of the viewport, 32 px wider than the tile,
+  where upstream writes them in container queries: a phone gets the
+  stacked path instead of four desktop columns it cannot fit.
+
 ## 1.3.0 - 2026-12-01
 
 - **New optional package `luci-app-vantage-tailscale`: a Tailscale tile**
@@ -138,7 +163,7 @@ packages are listed at
   "behind" another access point, and a host plugged in elsewhere could
   carry that note too. An access point now leaves out the other VLANs of
   its uplink's device, and its own address stands when another access
-  point lists it as a wired host. Needs 1.2.2 on the access points as
+  point lists it as a wired host. Needs 1.3.0 on the access points as
   well. On an access point with an older built-in switch (swconfig),
   whose ports all arrive through one device, a host plugged into it
   cannot be told from the rest of its VLAN. 1.2.1 noted all of that
@@ -230,6 +255,33 @@ packages are listed at
   login that is explicitly denied the theme's group is no longer told to
   log in again. When LuCI's config cannot be written at install (a full
   overlay), the theme's registration is tried again at the next boot.
+
+- **iOS 15.5 (Safari 15.5) and every Safari before 16.2** now get the
+  theme and the dashboard as designed, instead of a black screen with no
+  navigation. Four separate blockers, all of them engine features the
+  rendered page depends on but that only newer WebKit has:
+  - The rail's list, the search, the appearance dialog and the theme
+    switch are filled by `menu-vantage.js`, which would not load at all:
+    a regular expression used a look-behind (`(?<![A-Za-z])`), and an old
+    engine refuses to compile the whole file over it. The unit test
+    (`technical()`) now captures the separator instead of looking behind.
+  - The dashboard's sheet was handed to the page with a constructable
+    stylesheet (`new CSSStyleSheet()` with `adoptedStyleSheets`, 16.4).
+    An older engine has neither, and the guard silently left the view
+    with no sheet: empty tokens, icons without `fill` (black), icons
+    without a size (348 px). The theme now prints two empty `<style>`
+    elements in its header and the views fill those instead, so the same
+    css text arrives as a plain sheet.
+  - The theme's css keeps its `color-mix()`, ranges in media queries,
+    subgrid and `dvh`, each with a declaration an old engine understands
+    written before it: `rgba()` from channel variables the palettes
+    define, `min-width`/`max-width`, explicit column templates. Inside
+    custom properties (where a fallback cannot work) the colour is
+    replaced outright.
+  - Arrangements written in container queries (Safari 16) never applied
+    on a phone, so the network path kept its four desktop columns in a
+    318 px tile and was cut off. The max-width ones are asked of the
+    viewport instead, 32 px wider than the tile, and the path stacks.
 
 ## 1.2.1 - 2026-11-25
 
