@@ -67,8 +67,7 @@ const MOTION_EVENT = 'vantage:tick';
    key, also what the dashboard reads under another theme) counts until
    the router has one. */
 /* this package's version, as its Makefile has it (tests/version.test.js) */
-const VERSION = '1.4.0';
-/* Check for updates (Appearance): when asked, and never on its own unless
+const VERSION = '1.6.0';/* Check for updates (Appearance): when asked, and never on its own unless
    the daily check below is on, the browser reads the project's 24.10
    package list on GitHub Pages (the same release as 25.12's), without
    cookies or a referrer. Only a version number passes; the link is a
@@ -554,9 +553,9 @@ function paletteLayout(results) {
 const HELP_NOT = 'input:not([type="hidden"]), select, textarea, button, .btn, .cbi-button, .cbi-dropdown, .cbi-dynlist';
 
 /* cells holding only addresses, counters, rates or durations get the mono
-   stack. A unit starts the text or follows something that is no letter,
-   which the pattern takes with it and technical() puts back: a lookbehind
-   would say the same, and Safari before 16.4 cannot read this file with one */
+   stack. The separator in front of a unit is captured and put back: a
+   look-behind would say the same, and Safari before 16.4 cannot compile
+   this file with one, which would take every behaviour below with it */
 const UNITS = /(^|[^A-Za-z])(?:[kKMGTP]?i?B(?:\/s)?|[kMG]?bit\/s|[kMG]?bps|dBm|dB|[kMG]?Hz|ms|us|MCS|NSS|EHT|HE|VHT|HT|pkts?|packets|bytes|min|d|h|m|s)(?![A-Za-z])/g;
 function technical(text) {
 	const t = text.trim();

@@ -4880,7 +4880,8 @@ test('Ports tile: nothing is painted without the tile; with it, a cell a port: n
 	for (const n of self.el.ports.all().slice(1)) for (const c of (n.getAttribute('class') || '').split(' ').filter(Boolean)) assert.ok(c === 'vt-status-ok' || css.includes('.' + c), c);
 	assert.ok(!self.el.ports.html().includes('✓') && self.el.ports.find('vt-ico').length === 0);
 	const rules = css.split('\n').filter(l => /\.vt-port/.test(l)).join('\n') + css.slice(css.indexOf('.vt-app .vt-port {'), css.indexOf('.vt-app button.vt-port {'));
-	assert.doesNotMatch(rules, /#[0-9a-fA-F]{3,8}\b|rgba?\(|hsl\(/, 'tokens only');
+	/* rgba over a channel token is still a token: the fork's fallback for color-mix */
+	assert.doesNotMatch(rules.replace(/rgba\(var\(--[a-z0-9-]+-rgb\), [\d.]+\)/g, ''), /#[0-9a-fA-F]{3,8}\b|rgba?\(|hsl\(/, 'tokens only');
 	assert.doesNotMatch(rules, /vt-seg\b/);
 }));
 
@@ -6233,7 +6234,7 @@ const NEWS_SRC = fs.readFileSync(path.join(RES, 'view/vantage/overview.js'), 'ut
 /* the version this dashboard has, whatever a release makes it, one from before and one from after */
 const NEWS_NOW = /^var VERSION = '([^']+)';/m.exec(NEWS_SRC)[1], NEWS_OLD = '0.9.9', NEWS_LATER = '9999.0.0';
 const NEWS_KEY = 'vantage.seen.v1';
-const NEWS_LINK = 'https://github.com/anothaDev/luci-theme-vantage/blob/v' + NEWS_NOW + '/CHANGELOG.md';
+const NEWS_LINK = 'https://github.com/madisland/luci-theme-vantage/blob/v' + NEWS_NOW + '/CHANGELOG.md';
 /* this browser's localStorage, over what it keeps */
 const kept = store => ({
 	getItem: k => (Object.prototype.hasOwnProperty.call(store, k) ? store[k] : null),

@@ -98,7 +98,7 @@
 .vt-app .vt-pair-again > summary { cursor: pointer; padding: .25rem 0; color: var(--vt-text-2); font-size: var(--vt-fs-sm); }
 .vt-app .vt-pair-again > .vt-hint { margin: .125rem 0 .5rem; }
 
-@container vt (max-width: 43.6875rem) {
+@media (max-width: 731px) {
 	/* phones: the state under the name, the button beside both */
 	.vt-app .vt-pair-row { grid-template-columns: minmax(0, 1fr) auto; }
 	.vt-app .vt-pair-state { grid-column: 1; grid-row: 2; justify-self: start; white-space: normal; }

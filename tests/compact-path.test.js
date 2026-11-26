@@ -344,16 +344,16 @@ test('compact path: its styles apply under .vt-path-compact only; a narrower tre
 	for (const r of mine) for (const s of r.sel.split(',')) assert.match(s, /\.vt-path\.vt-path-compact\b/, s);
 	const block = (at) => { const i = css.indexOf(at); assert.ok(i >= 0, at); return css.slice(i, css.indexOf('\n}', i)); };
 	/* below the wide layout the tree has the tile's width but 34 px: under 500 px of it the rate up goes, under 400 px the short form */
-	assert.match(block('@container vthero (width <= 33.3125rem)'), /\.vt-cl-up \{ display: none; \}/);
-	const narrow = block('@container vthero (width <= 27.0625rem)');
+	assert.match(block('@media (max-width: 565px)'), /\.vt-cl-up \{ display: none; \}/);
+	const narrow = block('@media (max-width: 465px)');
 	assert.match(narrow, /\.vt-cl-long \{ display: none; \}/);
 	assert.match(narrow, /\.vt-cl-short \{ display: inline; \}/);
 	/* and the names more room: set in 26 px, not 34 */
 	assert.match(narrow, /\.vt-branches \{ --vt-nest: 1\.625rem; \}/);
 	assert.match(narrow, /\.vt-branch-ssids \{ padding-left: 1\.625rem; \}/);
-	assert.match(block('@container vthero (width <= 63.75rem) {\n\t.vt-app .vt-path.vt-path-compact {'), /grid-template-columns: minmax\(0, 1fr\)/);
+	assert.match(block('@media (max-width: 1052px) {\n\t.vt-app .vt-path.vt-path-compact {'), /grid-template-columns: minmax\(0, 1fr\)/);
 	/* the wide layout: the tree has the room access points' branches have */
-	assert.match(block('@container vthero (width > 63.75rem) {\n\t.vt-app .vt-path.vt-path-compact {'), /grid-template-columns: minmax\(9\.375rem, \.7fr\) minmax\(5\.625rem, \.4fr\) minmax\(11\.5rem, \.85fr\) minmax\(0, 3\.4fr\)/);
+	assert.match(block('@media (min-width: 1052px) {\n\t.vt-app .vt-path.vt-path-compact {'), /grid-template-columns: minmax\(9\.375rem, \.7fr\) minmax\(5\.625rem, \.4fr\) minmax\(11\.5rem, \.85fr\) minmax\(0, 3\.4fr\)/);
 	/* as wide as its longest name needs (a name 36em at most), no fixed cap; a line without a count lends its name that cell */
 	const tree = rules.find(r => r.sel === '.vt-app .vt-path.vt-path-compact .vt-branches' && /display: flex/.test(r.body)).body;
 	assert.match(tree, /width: fit-content;/);

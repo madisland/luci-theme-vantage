@@ -7,6 +7,35 @@ packages are listed at
 <https://github.com/anothaDev/luci-theme-vantage/releases> and in the
 [signed repositories](https://anothadev.github.io/luci-theme-vantage/).
 
+## 1.6.0 - 2026-12-19
+
+Upstream 1.3.5 to 1.4.0 carried over, with the Safari support this fork
+adds rebuilt on the new sheets. Upstream's 1.4.0 numbers the same
+version as this fork's previous 1.4.0, so this release is 1.6.0.
+
+- **Six packages now**: `luci-app-vantage-updater` is new. It adds an
+  optional updater under Appearance; nothing else depends on it, and its
+  sheet needs no fallback (it uses no `color-mix()`, container query or
+  range syntax). Build it or leave it out; the theme and the dashboard
+  are the same either way.
+- **Compatibility layer rebuilt**, as each sync does, by taking all four
+  sheets from upstream and rewriting them: `color-mix()` is written with
+  an `rgba()` over a channel triple before it, one set of channels per
+  palette; `@container` asks the viewport instead (the tile's width plus
+  the page's 32 px); Level 4 ranges say `min-width` / `max-width`;
+  `subgrid` has a grid before it; `attr()` loses the ` / "alt"` string;
+  and `dvh` now has a `vh` line before it, inside the `calc()` too.
+- **Viewport units in the new flyout and the loading frame**: the
+  Appearance dialog's list and the frame's minimum height are written
+  in `vh` first, then `dvh`, so Safari 15.5 lays them out as before.
+- **What is left as upstream writes it, on purpose**: `overflow: clip`
+  (Safari 16) is ignored by 15.5, which costs only the rounded corners'
+  cropping, while a `hidden` fallback would take the tables' sticky
+  headers away; `forced-colors` (not in Safari at all) turns off the
+  skeleton's fade and its "Loading" hiding, so the words show beside the
+  skeleton; `view-transition-*` (18) and `field-sizing` (18.2) are
+  ignored, the latter with upstream's own `@supports not` fallback.
+
 ## 1.4.0 - 2026-12-18
 
 - **Navigation.** Click a category to open or close it. Click the arrow
@@ -212,6 +241,38 @@ packages are listed at
   page reads its pairing status once a minute while polling live
   reports every 5 s, refreshing immediately after actions or on return
   to the tab.
+
+## 1.5.0 - 2026-12-12 (fork: upstream 1.3.1 to 1.3.4)
+
+Upstream 1.3.1 to 1.3.4 carried over, with the Safari support this fork
+adds rebuilt on the new sheets: the dashboard's views are modules now,
+and its css is written anew in upstream's redesign. What the four engine
+features need, and how each is asked for so an engine before 16.2
+answers too:
+
+- `menu-vantage.js`: the unit separator is captured and put back rather
+  than looked behind, as before; a look-behind keeps Safari before 16.4
+  from compiling the file, and with it the rail's list, the search and
+  the appearance dialog.
+- The dashboard's css reaches the page as a plain sheet: the theme
+  prints the two empty `<style>` elements in its header and the views
+  write their text in. Where the engine has constructable sheets the
+  sheets are handed to `text.js` as upstream does, so the Text size
+  still scales their window widths; without them the text goes in the
+  elements and the size scales the theme's own sheet.
+- `vantage.css`, `app.css` and `aps.css`: every `color-mix()` is written
+  with a declaration before it in which the same colour is an `rgba()`
+  over a channel triple (`--s1-rgb`, `--vt-text-rgb`, ...), one set per
+  palette, so the fallback follows the light and the dark theme; the
+  colours inside custom properties are replaced outright, as a fallback
+  cannot win there. Level 4 ranges in media queries say `min-width` /
+  `max-width`; `grid-template-columns` before `subgrid`, `vh` before
+  `dvh`, and `attr()` without the ` / "alt"` string Safari 17.4 added.
+- Tile arrangements are asked of the viewport, 32 px wider than the
+  tile, where upstream writes them in container queries (`43.75rem`
+  becomes `732px`); `@container` itself is gone from the three sheets,
+  so a phone gets the stacked path rather than four desktop columns it
+  cannot fit.
 
 ## 1.3.4 - 2026-12-11
 
