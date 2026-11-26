@@ -141,7 +141,8 @@ test('the shared contract names the roles, and the app reads each of them', () =
 	assert.match(themeCss, /--v-focus: var\(--focus\);/);
 	assert.match(themeCss, /--v-seg-on-ring: var\(--seg-on-ring\);/);
 	/* the app no longer re-mixes the accent text under the theme: the mix is the fallback only */
-	assert.match(appCss, /--vt-accent-text: var\(--v-accent-text, color-mix\(/);
+	/* the fork's fallback where a theme has no --v-accent-text: the accent over its channels */
+	assert.match(appCss, /--vt-accent-text: var\(--v-accent-text, rgba\(var\(--vt-accent-rgb\), /);
 });
 
 test('one recipe per component: primary fill, field focus, segmented switch, firewall colours, meters', () => {
