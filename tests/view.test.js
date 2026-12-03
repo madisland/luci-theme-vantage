@@ -4612,7 +4612,7 @@ const NEWS_SRC = fs.readFileSync(path.join(RES, 'view/vantage/overview.js'), 'ut
 /* the version this dashboard has, whatever a release makes it, one from before and one from after */
 const NEWS_NOW = /^var VERSION = '([^']+)';/m.exec(NEWS_SRC)[1], NEWS_OLD = '0.9.9', NEWS_LATER = '9999.0.0';
 const NEWS_KEY = 'vantage.seen.v1';
-const NEWS_LINK = 'https://github.com/anothaDev/luci-theme-vantage/blob/v' + NEWS_NOW + '/CHANGELOG.md';
+const NEWS_LINK = 'https://github.com/madisland/luci-theme-vantage/blob/v' + NEWS_NOW + '/CHANGELOG.md';
 /* this browser's localStorage, over what it keeps */
 const kept = store => ({
 	getItem: k => (Object.prototype.hasOwnProperty.call(store, k) ? store[k] : null),
